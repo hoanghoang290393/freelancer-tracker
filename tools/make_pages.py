@@ -125,6 +125,7 @@ THANKS = """<script>if(new URLSearchParams(location.search).get("thanks")){var b
 def footer_html():
     g = "".join(f'<a href="{s}">{html.escape(t.split(":")[0].split(" – ")[0])}</a> &middot; ' for s, t in GUIDES)
     return f"""<footer><div class="w"><p>Guides: <a href="quickbooks-self-employed-alternative.html">QuickBooks Self-Employed alternative</a> &middot; <a href="schedule-c-spreadsheet.html">Schedule C spreadsheet</a> &middot; <a href="sa103-spreadsheet.html">UK SA103 spreadsheet</a> &middot; <a href="mileage-log-spreadsheet.html">Mileage log spreadsheet</a></p>
+<p>More spreadsheet templates: <a href="https://sheets.macappkit.com/">project, rental property, wedding and trip planners</a>.</p>
 <p>{NAME} &middot; <a href="privacy.html">Privacy</a> &middot; Not tax advice. Not Making Tax Digital software. Payments are handled by Polar as merchant of record. Made with AI help (Claude).</p></div></footer>"""
 
 
