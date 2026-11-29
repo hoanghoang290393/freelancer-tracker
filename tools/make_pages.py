@@ -102,6 +102,8 @@ main{overflow-wrap:anywhere}
  .price{grid-template-columns:1fr 1fr;padding:40px;align-items:center}
 }
 @media(min-width:960px){.hero .w{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;padding-top:64px;padding-bottom:76px}}
+td:first-child{overflow-wrap:normal;word-break:normal}
+@media(max-width:719px){th{white-space:normal;overflow-wrap:normal;word-break:normal;font-size:10.5px;letter-spacing:.02em}.cmp table{min-width:0}td{padding:10px 9px;font-size:14px}th{padding:10px 9px}td:first-child{min-width:96px}}
 """
 
 LOGO = '<a class="logo" href="./"><i></i>Freelancer Tracker</a>'
@@ -132,7 +134,7 @@ def head(title, desc, url, typ="article", extra=""):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{html.escape(title)}</title>
 <meta name="description" content="{html.escape(desc)}">
-<link rel="canonical" href="{url}">
+<link rel="canonical" href="{url}"><link rel="icon" href="favicon.ico" sizes="any">
 <link rel="stylesheet" href="style.css">
 <meta property="og:type" content="{typ}"><meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{url}">
@@ -311,6 +313,20 @@ def privacy():
 """
 
 
+def clean_urls():
+    """Cloudflare serves /name for name.html and 307-redirects the .html form,
+    so links, canonical, og:url and the sitemap all use the clean address."""
+    import re
+    for f in os.listdir(DOCS):
+        if f.endswith((".html", ".xml")):
+            p = os.path.join(DOCS, f)
+            s = open(p).read()
+            t = re.sub(r"(%s[a-z0-9-]+)\.html\b" % re.escape(BASE), r"\1", s)
+            t = re.sub(r'(href="[a-z0-9-]+)\.html(?=[#"?])', r"\1", t)
+            if t != s:
+                open(p, "w").write(t)
+
+
 def main():
     page(GUIDES[0][0],
          "QuickBooks Self-Employed Alternative – One-Time $12 Excel Spreadsheet (US & UK)",
@@ -406,6 +422,7 @@ def main():
     open(os.path.join(DOCS, "sitemap.xml"), "w").write(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
         + "".join(f"<url><loc>{BASE}{u}</loc></url>" for u in urls) + "</urlset>\n")
+    clean_urls()
     print("ok", len(GUIDES), "pages, BASE", BASE)
 
 

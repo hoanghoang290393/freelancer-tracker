@@ -89,3 +89,5 @@ main{overflow-wrap:anywhere}
  .price{grid-template-columns:1fr 1fr;padding:40px;align-items:center}
 }
 @media(min-width:960px){.hero .w{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;padding-top:64px;padding-bottom:76px}}
+td:first-child{overflow-wrap:normal;word-break:normal}
+@media(max-width:719px){th{white-space:normal;overflow-wrap:normal;word-break:normal;font-size:10.5px;letter-spacing:.02em}.cmp table{min-width:0}td{padding:10px 9px;font-size:14px}th{padding:10px 9px}td:first-child{min-width:96px}}
