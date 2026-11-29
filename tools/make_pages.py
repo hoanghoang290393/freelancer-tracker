@@ -2,7 +2,7 @@
 BASE is the only place the public address lives (change it when the site moves domain)."""
 import os, sys, html
 
-BASE = os.environ.get("BASE", "https://hoanghoang290393.github.io/freelancer-tracker/")
+BASE = os.environ.get("BASE", "https://freelancer.macappkit.com/")
 BUY = "https://buy.polar.sh/polar_cl_BSb5h1oUbz1KeYysnG76NEbYQcQOUXfcC4kCq3hPoz3"
 DOCS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs")
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "fbt", "tools"))
