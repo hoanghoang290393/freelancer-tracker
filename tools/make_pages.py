@@ -10,7 +10,7 @@ from fbt.data import US_CATS, UK_CATS  # same category map the workbook ships wi
 
 CTA = f"""<div class="card cta"><h3>Freelancer Business Tracker 2027 – $12 one-time</h3>
 <p>Excel workbook for US (Schedule C) and UK (SA103) self-employed people: invoices, time log, expenses, mileage, monthly totals and a tax set-aside estimate. Built and tested in desktop Excel (Windows and Mac).</p>
-<p><a class="btn" href="{BUY}">Buy now – $12</a> <a href="./">See every tab</a></p></div>"""
+<p><a class="btn" href="{BUY}">Buy now – $12</a> <a class="btn2" href="https://macappkit.gumroad.com/l/freelancer-tracker-2027" style="display:inline-block;margin-left:8px;padding:.55em 1em;border:2px solid currentColor;border-radius:8px;font-weight:600;text-decoration:none">Or buy on Gumroad</a> <a href="./">See every tab</a></p></div>"""
 
 NOTE = """<p class="small"><b>Not tax advice.</b> This page and the spreadsheet help you keep records and plan. They do not calculate your tax bill. Check the IRS or HMRC rules, or ask a tax professional.</p>"""
 
